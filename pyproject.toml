@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "crococlean"
-version = "0.1.2"
+version = "0.2.0"
 description = "CroCoClean decontaminates species abundance profiles from metagenomic samples affected by cross-sample contamination."
 authors = [
     "Niya Ren",
