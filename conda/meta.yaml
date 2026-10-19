@@ -1,5 +1,5 @@
 {% set name = "crococlean" %}
-{% set version = "0.1.2" %}
+{% set version = "0.2.0" %}
 
 package:
     name: {{ name }}
@@ -8,7 +8,7 @@ package:
 
 source:
   url: https://pypi.io/packages/source/{{ name[0] }}/{{ name }}/crococlean-{{ version }}.tar.gz 
-  sha256: 2dc2dc78cc57f2c0faf6619ce398d5bfcce81ce403566e1a6453d23b9d999dcd
+  sha256: 8c3ec25b04bfc9ff08a2a211a6936d3b934589135a46032914f8d794b9bae904
 
 build:
   noarch: python
