@@ -172,6 +172,17 @@ def get_arguments() -> argparse.Namespace:
     )
 
     run_parser.add_argument(
+        "--recompute-rate",
+        dest="recompute_rate",
+        action="store_true",
+        help=(
+            "Recompute the contamination rate of each event from the species "
+            "abundance table instead of using the rate reported by CroCoDeEL. "
+            "Recommended together with --no-normalization (default: False)"
+        ),
+    )
+
+    run_parser.add_argument(
         "--nproc",
         dest="nproc",
         type=nproc,
@@ -195,6 +206,7 @@ def run_crococlean(
     output_table_fp: Path,
     filtering_ab_thr_factor: float | None,
     normalize_ab: bool,
+    recompute_rate: bool,
     nproc: int,
 ) -> None:
     """Run CroCoClean on the specified input files."""
@@ -213,6 +225,7 @@ def run_crococlean(
         conta_events,
         nproc,
         normalize_ab,
+        recompute_rate,
     )
 
     corrected_table.to_csv(
@@ -242,6 +255,7 @@ def main() -> None:
         args.output_table_fp,
         args.filtering_ab_thr_factor,
         args.normalize_ab,
+        args.recompute_rate,
         args.nproc,
     )
 

@@ -186,6 +186,7 @@ def test_get_arguments(monkeypatch, tmp_path):
     assert args.output_table_fp == output_file.resolve()
     assert args.filtering_ab_thr_factor == 20
     assert args.normalize_ab
+    assert not args.recompute_rate
     assert args.nproc == 2
 
 
@@ -216,3 +217,34 @@ def test_get_arguments_no_normalization(monkeypatch, tmp_path):
     args = get_arguments()
 
     assert not args.normalize_ab
+
+
+def test_get_arguments_recompute_rate(monkeypatch, tmp_path):
+    """Test that --recompute-rate enables rate recomputation."""
+    input_file = tmp_path / "input.tsv"
+    conta_file = tmp_path / "contamination.tsv"
+    output_file = tmp_path / "output.tsv"
+
+    input_file.write_text("species_name\tsample1\nspecies1\t1\n")
+    conta_file.write_text("")
+
+    monkeypatch.setattr(
+        "sys.argv",
+        [
+            "crococlean",
+            "run",
+            "-s",
+            str(input_file),
+            "-c",
+            str(conta_file),
+            "-o",
+            str(output_file),
+            "--no-normalization",
+            "--recompute-rate",
+        ],
+    )
+
+    args = get_arguments()
+
+    assert not args.normalize_ab
+    assert args.recompute_rate

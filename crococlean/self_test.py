@@ -10,7 +10,7 @@ import pandas as pd
 
 def self_test(
     run_crococlean: Callable[
-        [Path, Path, Path, float | None, bool, int],
+        [Path, Path, Path, float | None, bool, bool, int],
         None,
     ],
 ) -> None:
@@ -51,6 +51,7 @@ def self_test(
             output_table_fp,
             filtering_ab_thr_factor=None,
             normalize_ab=True,
+            recompute_rate=False,
             nproc=1,
         )
 

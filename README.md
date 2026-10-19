@@ -19,7 +19,7 @@ CroCoClean is not designed to remove sequencing reads originating from the conta
 CroCoClean is not designed to remove external or reagent-derived contamination, which can be addressed by tools such as [decontam](https://doi.org/10.1186/s40168-018-0605-2) and [SCRuB](https://doi.org/10.1038/s41587-023-01696-w).
 
 ### How CroCoClean works
-For each contamination event, CroCoClean uses the species abundance profile of the contamination source and the estimated contamination rate to subtract the expected contribution of the contaminating sample from the target sample. Abundances falling below the minimum non-zero abundance observed in the original target profile are set to zero. Species identified by CroCoDeEL as being specifically introduced by the contamination event are also set to zero. The corrected profile is then renormalized so that its abundances sum to one, unless the `--no-normalization` option is used.
+For each contamination event, CroCoClean uses the species abundance profile of the contamination source and the estimated contamination rate to subtract the expected contribution of the contaminating sample from the target sample. Abundances falling below the minimum non-zero abundance observed in the original target profile are set to zero. Species identified by CroCoDeEL as being specifically introduced by the contamination event are also set to zero. The corrected profile is then renormalized so that its abundances sum to one, unless the `--no-normalization` option is used. The contamination rate can optionally be re-estimated from the abundance table rather than taken from the CroCoDeEL output.
 
 ## Installation
 
@@ -127,7 +127,24 @@ crococlean run \
     --no-normalization
 ```
 
-With this flag, the expected contribution of the contamination source is subtracted directly in the units of the input table, without rescaling the source profile. Note that CroCoDeEL estimates contamination rates on relative abundance profiles, so this subtraction is exact only when the source and target samples have comparable total abundance.
+With this flag, the expected contribution of the contamination source is subtracted directly in the units of the input table, without rescaling the source profile. CroCoDeEL estimates contamination rates on relative abundance profiles, so the rates reported in its output file are not directly applicable to abundances expressed in other units. The `--recompute-rate` option described below addresses this and is recommended whenever `--no-normalization` is used. CroCoClean emits a warning when `--no-normalization` is used without it.
+
+The optional `--recompute-rate` flag recomputes the contamination rate of each event from the species abundance table instead of using the rate reported by CroCoDeEL.
+
+For each contamination event, the rate is re-estimated as the geometric mean of the target-to-source abundance ratio over the species listed in the `contamination_specific_species` field. This reproduces the way CroCoDeEL estimates contamination rates, as the offset of a line of slope one fitted in log10 abundance space. The estimate depends only on abundance ratios and is therefore expressed in the units of the input table, which makes it directly applicable when `--no-normalization` is used.
+
+```bash
+crococlean run \
+    -s species_coverage.tsv \
+    -c crocodeel_output.tsv \
+    -o species_coverage_decontaminated.tsv \
+    --no-normalization \
+    --recompute-rate
+```
+
+A contamination rate is recomputed only when at least 8 species, the minimum number of species CroCoDeEL requires to define a contamination line, remain after discarding species absent from either sample. Otherwise the rate reported by CroCoDeEL is used and a warning is emitted.
+
+Recomputed rates may exceed one when abundances are not normalized, for instance when the contamination source has been sequenced much more deeply than the target sample.
 
 
 ### Output
