@@ -21,6 +21,10 @@ CroCoClean is not designed to remove external or reagent-derived contamination, 
 ### How CroCoClean works
 For each contamination event, CroCoClean uses the species abundance profile of the contamination source and the estimated contamination rate to subtract the expected contribution of the contaminating sample from the target sample. Abundances falling below the minimum non-zero abundance observed in the original target profile are set to zero. Species identified by CroCoDeEL as being specifically introduced by the contamination event are also set to zero. The corrected profile is then renormalized so that its abundances sum to one, unless the `--no-normalization` option is used. The contamination rate can optionally be re-estimated from the abundance table rather than taken from the CroCoDeEL output.
 
+<p align="center">
+  <img src="docs/logos/crococlean_logo.webp" width="350" height="350" alt="logo">
+</p>
+
 ## Installation
 
 CroCoClean is available on [conda](https://anaconda.org/channels/fplazaonate/packages/crococlean/overview):
